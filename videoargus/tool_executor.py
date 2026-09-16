@@ -162,10 +162,19 @@ def judge_criterion(ctx, criterion: dict, evidence: list):
         f"FAILURE MODES: {criterion.get('failure_modes')}\n"
         f"AGGREGATION HINT (informational, do not execute): {ep.get('aggregation','')}\n\n"
         f"TOOL EVIDENCE (results of running the evidence plan):\n{ev_txt}\n\n"
-        "Frames of the output video follow. Weigh tool evidence (DINO cosine, OCR text, "
+        "Labeled video frames follow. When an input (source) video is provided, use it as "
+        "the reference for judging edits and preservation required by the criterion. "
+        "Score the generated output video, not the source video. "
+        "Weigh tool evidence (DINO cosine, OCR text, "
         "aesthetic 0-100, detection coverage) together with what you see. "
         "Return ONLY JSON: {\"score\": <int 0-10>, \"rationale\": \"<one or two sentences>\"}."}]
-    # attach a few output frames
+    # Attach source frames when available, then clearly label the generated output.
+    if ctx.has_media("source_video"):
+        content.append({"type": "text", "text": "INPUT (SOURCE) VIDEO — reference frames:"})
+        for fr in ctx.frames("source_video")[:6]:
+            content.append({"type": "image_url",
+                            "image_url": {"url": te_tools._pil_to_data_url(fr)}})
+    content.append({"type": "text", "text": "GENERATED OUTPUT VIDEO — frames to evaluate:"})
     for fr in ctx.frames("output_video")[:6]:
         content.append({"type": "image_url",
                         "image_url": {"url": te_tools._pil_to_data_url(fr)}})
