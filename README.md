@@ -1,4 +1,4 @@
-# VideoArgus: Agentic Rubric-Grounded Unified Evaluation for Video Generation and Editing
+# [AAAI 2027] VideoArgus: Agentic Rubric-Grounded Unified Evaluation for Video Generation and Editing
 
 📄 **[arXiv](https://arxiv.org/pdf/2608.05485)** &nbsp;·&nbsp; 🌐 **[Project page](https://zzzmyyzeng.github.io/VideoArgus/)** &nbsp;·&nbsp; 💻 **[GitHub](https://github.com/zzzmyyzeng/VideoArgus)** &nbsp;·&nbsp; 🤗 **[VideoArgusBench (HuggingFace)](https://huggingface.co/datasets/zengziyun/VideoArgusBench)**
 
@@ -170,10 +170,10 @@ huggingface-cli download zengziyun/VideoArgusBench --repo-type dataset --local-d
 If you find VideoArgus useful, please cite our paper:
 
 ```bibtex
-@article{zeng2026videoargus,
+@inproceedings{zeng2027videoargus,
   title={VideoArgus: Agentic Rubric-Grounded Unified Evaluation for Video Generation and Editing},
   author={Zeng, Ziyun and Wang, Zixuan and Yu, Yongsheng and Hua, Hang and Luo, Jiebo},
-  journal={arXiv preprint arXiv:2608.05485},
-  year={2026}
+  booktitle={Proceedings of the AAAI Conference on Artificial Intelligence},
+  year={2027}
 }
 ```
